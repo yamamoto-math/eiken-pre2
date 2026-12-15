@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英検準2級ドリル</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f7f74">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="英検準2級">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--sub:#5b6478;--line:#e2e6ef;--pri:#0f7f74;--pri-ink:#fff;--ok:#1a8a4a;--ok-bg:#e7f6ee;--ng:#c93c3c;--ng-bg:#fdecec;--key:#eef1f7;--grid:#d9deea;--axis:#5b6478;--shA:#2f6fed;--shB:#e8833a;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2030;--ink:#e8ebf2;--sub:#9aa3b8;--line:#2b3246;--pri:#3cc6b4;--pri-ink:#04201c;--ok:#4cc38a;--ok-bg:#16332a;--ng:#ff7a7a;--ng-bg:#3a1d22;--key:#252b3d;--grid:#2e3549;--axis:#9aa3b8;--shA:#6b96ff;--shB:#f0a060;}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2030;--ink:#e8ebf2;--sub:#9aa3b8;--line:#2b3246;--pri:#3cc6b4;--pri-ink:#04201c;--ok:#4cc38a;--ok-bg:#16332a;--ng:#ff7a7a;--ng-bg:#3a1d22;--key:#252b3d;--grid:#2e3549;--axis:#9aa3b8;--shA:#6b96ff;--shB:#f0a060;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+.top{padding:12px 4px 8px}
+.top h1{margin:0;font-size:24px;letter-spacing:.02em}
+.sub{margin:4px 0 0;color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.lbl{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px;font-weight:600}
+.lbl:first-child{margin-top:0}
+.txt{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg.col{grid-auto-flow:row}
+.opt{padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600;text-align:center}
+.opt.on{border-color:var(--pri);background:var(--pri);color:var(--pri-ink)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;background:var(--key)}
+.btn.pri{background:var(--pri);color:var(--pri-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+a.btn{text-align:center;text-decoration:none;color:inherit}
+.btn.line{background:#06c755;color:#fff}
+.link.small{display:block;margin:10px auto 0;font-size:13px;font-weight:500}
+.big{margin-top:20px;padding:16px;font-size:17px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hist li:first-child{border-top:0}
+.hist span:first-child{color:var(--sub);white-space:nowrap}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--sub)}
+.link{background:none;border:0;padding:6px 0;color:var(--pri);font-weight:600}
+.cnt{font-weight:700;color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.qno{font-size:13px;font-weight:700;color:var(--pri)}
+.qtext{font-size:18px;line-height:1.8;margin-top:6px}
+.qtext .eq{display:block;text-align:center;font-size:24px;font-weight:700;margin:8px 0;white-space:nowrap}
+.fig{margin-top:12px;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:320px;height:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.arow{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;flex-wrap:wrap}
+.box{min-width:96px;height:52px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:24px;font-weight:700}
+.box.f{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.coord .box{min-width:72px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.keys button{height:54px;border:0;border-radius:12px;background:var(--key);font-size:22px;font-weight:700}
+.keys button:active{filter:brightness(.92)}
+.choices{display:grid;gap:8px}
+.choices .opt{font-size:17px;padding:14px}
+.fb{border-radius:12px;padding:14px;font-size:16px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.ng{background:var(--ng-bg);color:var(--ng)}
+.mark{font-size:22px;font-weight:800;margin-bottom:4px}
+.fb .you{color:var(--ink);font-size:15px}
+.exp{margin-top:12px;line-height:1.9;font-size:16px}
+.exph{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.score{text-align:center;padding:12px 0 4px}
+.score b{font-size:56px;line-height:1}
+.score small{font-size:20px;color:var(--sub)}
+.score p{margin:8px 0 0;font-size:16px}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.rlist li:first-child{border-top:0}
+.rlist .m{font-weight:800;font-size:18px}
+.rlist .m.ok{color:var(--ok)}.rlist .m.ng{color:var(--ng)}
+.rlist .rd{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+:root{--gold:#f2b705;--gold-ink:#3a2a00;--silver:#8a96a8;--silver-ink:#fff;--bronze:#bf7535;--bronze-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#e0a82e;--gold-ink:#1d1500;--silver:#b6c0cf;--silver-ink:#12151c;--bronze:#d08a4a;--bronze-ink:#12151c}}
+:root[data-theme="dark"]{--gold:#e0a82e;--gold-ink:#1d1500;--silver:#b6c0cf;--silver-ink:#12151c;--bronze:#d08a4a;--bronze-ink:#12151c}
+.streak{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:1.5}
+.sn{flex:none;text-align:center;font-size:12px;color:var(--sub)}
+.sn b{display:block;font-size:30px;line-height:1.1;color:var(--pri)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.cal-h button{width:40px;height:40px;border:0;border-radius:10px;background:var(--key);font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}
+.wd{font-size:12px;color:var(--sub);padding:2px 0}
+.d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
+.sun{color:var(--ng)}.sat{color:var(--pri)}
+.d.future{opacity:.45}
+.d.today{box-shadow:inset 0 0 0 2px var(--pri);font-weight:700}
+.d.done{background:var(--pri);color:var(--pri-ink);font-weight:700}
+.d.gold{background:var(--gold);color:var(--gold-ink);font-weight:800}
+.d.silver{background:var(--silver);color:var(--silver-ink);font-weight:800}
+.d.bronze{background:var(--bronze);color:var(--bronze-ink);font-weight:800}
+.cal-f{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--sub);align-items:center}
+.cal-f span:last-child{margin-left:auto}
+.lg{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.lg.done{background:var(--pri)}.lg.gold{background:var(--gold)}.lg.silver{background:var(--silver)}.lg.bronze{background:var(--bronze)}
+.stamp{width:92px;height:92px;border-radius:50%;border:4px solid var(--pri);color:var(--pri);margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:13px;transform:rotate(-12deg);animation:stp .5s cubic-bezier(.2,1.6,.4,1) both}
+.stamp span{font-size:20px;line-height:1.2}
+.stamp .ic{width:28px;height:28px;margin-bottom:-2px}
+.stamp.gold .ic{width:44px;height:44px}
+.stamp.silver .ic{width:36px;height:36px}
+.stamp.bronze .ic{width:32px;height:32px}
+.stamp.gold{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.stamp.silver{background:color-mix(in srgb,var(--silver) 12%,transparent)}
+.stamp.bronze{background:color-mix(in srgb,var(--bronze) 12%,transparent)}
+.d{flex-direction:column;line-height:1}
+.d .ic{width:15px;height:15px;margin-bottom:1px}
+.d .ic+span{font-size:11px}
+.lgi svg{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
+.lgi.gold svg{color:var(--gold)}.lgi.silver svg{color:var(--silver)}.lgi.bronze svg{color:var(--bronze)}
+.d.bronze .ic path:last-child{fill:var(--bronze)}
+.stamp.gold{width:136px;height:136px;border-width:6px;border-color:var(--gold);color:var(--gold);font-size:16px}
+.stamp.gold span{font-size:30px}
+.stamp.silver{width:118px;height:118px;border-width:5px;border-color:var(--silver);color:var(--silver);font-size:15px}
+.stamp.silver span{font-size:26px}
+.stamp.bronze{width:104px;height:104px;border-color:var(--bronze);color:var(--bronze);font-size:14px}
+.stamp.bronze span{font-size:23px}
+@keyframes stp{from{transform:scale(2.2) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-12deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+.stk{text-align:center;font-size:14px;color:var(--sub)}
+.stk b{color:var(--pri);font-size:18px}
+svg text{font-family:inherit}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--axis);stroke-width:1.5}
+.arh{fill:var(--axis)}
+.tk{fill:var(--sub);font-size:9px}
+.axl{fill:var(--sub);font-size:12px;font-style:italic}
+.pt{fill:var(--pri)}
+.ptl{fill:var(--ink);font-size:13px;font-weight:700}
+.gd{stroke:var(--axis);stroke-width:1;stroke-dasharray:3 3}.tk2{fill:var(--sub);font-size:11px}.axl2{fill:var(--sub);font-size:11px}.lnA{fill:none;stroke:var(--shA);stroke-width:2.5}.lnB{fill:none;stroke:var(--shB);stroke-width:2.5}.lnl{font-size:13px;font-weight:700}.lnAt{fill:var(--shA);stroke:none}.lnBt{fill:var(--shB);stroke:none}.rc{fill:none;stroke:var(--ink);stroke-width:2}.qtext small{color:var(--sub);font-size:13px}
+.miss .mh{display:flex;justify-content:space-between;align-items:baseline}.miss .mh span b{font-size:22px;color:var(--ng)}.ms{color:var(--sub);font-size:13px;margin:6px 0 10px}.miss .btn{width:100%;margin-top:8px}.qu{margin-left:8px;font-weight:600;color:var(--sub)}
+.qtext .en{display:block;font-size:21px;font-weight:600;margin:10px 0 2px;line-height:1.6;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.qtext .en.big{font-size:30px;text-align:center}
+.qtext .jp{display:block;color:var(--sub);font-size:15px}
+.qtext .jp.big{color:var(--ink);font-size:18px;font-weight:700;margin-top:8px}
+.tr{display:block;margin-top:6px;color:var(--sub);font-size:14px;line-height:1.7}
+.bl{color:var(--pri);white-space:nowrap}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ph{color:var(--sub);font-size:14px;padding:0 4px}
+.endp{font-size:22px;font-weight:700;margin-left:2px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.tile{border:1.5px solid var(--line);background:var(--key);border-radius:10px;padding:10px 14px;font-size:18px;font-weight:600;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.tile.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.tile.gone{visibility:hidden}
+.hint{text-align:center;color:var(--sub);font-size:12px;margin:10px 0 0}
+.tin{width:200px;font-size:24px;font-weight:600;padding:10px 12px;border-radius:10px;border:2px solid var(--pri);background:var(--bg);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.choices .opt{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.shA{fill:color-mix(in srgb,var(--shA) 30%,transparent);stroke:var(--shA);stroke-width:2}
+.shB{fill:color-mix(in srgb,var(--shB) 30%,transparent);stroke:var(--shB);stroke-width:2}
+.shl{fill:var(--ink);font-size:14px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------- 小道具 ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v;};
+const M=n=>n<0?'−'+(-n):''+n;            // 表示用の数
+const P=n=>n<0?'('+M(n)+')':M(n);         // 代入するとき用（負はかっこ）
+const A=n=>Math.abs(n);
+function lin(a,b){                         // ax + b を文字に
+  let s='';
+  if(a!==0) s=a===1?'x':a===-1?'−x':M(a)+'x';
+  if(b!==0){ if(s) s+=b>0?' + '+b:' − '+(-b); else s=M(b); }
+  return s||'0';
+}
+const frac=(n,d)=>`<span class="frac" data-t="${n}/${d}"><span>${n}</span><span>${d}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 英検準2級（問題はこのアプリ用のオリジナル） ---------- */
+/* 1問 = [英文（___ が空所）, 正解, ちがう選択肢×3, 日本語訳, ポイント] */
+const VOCAB_B=[
+["Mike ___ his friends to his birthday party.","invited","visited","opened","joined","マイクは友だちを誕生日パーティーに招待しました。","<b>invite 人 to ～</b>（人を～に招待する）"],
+["Could you ___ me your umbrella? I'll give it back tomorrow.","lend","borrow","rent","take","かさを貸してくれますか。明日返します。","「（人に）貸す」→ <b>lend</b>（borrow は「借りる」）"],
+["I ___ a book from the library yesterday.","borrowed","lent","sold","paid","昨日、図書館で本を借りました。","「借りる」→ <b>borrow</b>"],
+["We need to ___ the environment for future generations.","protect","attack","spend","waste","私たちは未来の世代のために環境を守る必要があります。","環境を → <b>protect（守る）</b>"],
+["My mother is ___ dinner in the kitchen.","preparing","repairing","reporting","respecting","母は台所で夕食の準備をしています。","夕食を → <b>prepare（準備する）</b>"],
+["Can you ___ how to use this machine?","explain","expect","exchange","excuse","この機械の使い方を説明してくれますか。","使い方を → <b>explain（説明する）</b>"],
+["I didn't ___ that the store was closed on Sundays.","realize","repeat","return","reply","その店が日曜日に閉まっていることに気づきませんでした。","<b>realize（気づく）</b>"],
+["Ken studied hard for months, and at ___ he passed the exam.","last","first","least","most","ケンは何か月も一生けんめい勉強し、ついに試験に合格しました。","<b>at last</b>（ついに）"],
+["This town is famous for its old ___, such as temples and festivals.","culture","weather","traffic","furniture","この町は寺や祭りなどの古い文化で有名です。","寺や祭り → <b>culture（文化）</b>"],
+["The ___ of this city is about 50,000.","population","pollution","position","possibility","この市の人口は約5万人です。","5万人 → <b>population（人口）</b>"],
+["Thank you for your ___. It was very helpful.","advice","accident","argument","address","アドバイスをありがとう。とても役に立ちました。","役に立った → <b>advice（助言）</b>"],
+["I'm going to make a ___ in English tomorrow.","speech","speed","space","spell","明日、英語でスピーチをします。","<b>make a speech</b>（スピーチをする）"],
+["Please ___ me know when you arrive.","let","make","have","get","着いたら知らせてください。","<b>let 人 know</b>（人に知らせる）"],
+["I was ___ when I heard the bad news.","shocked","pleased","excited","relaxed","悪い知らせを聞いて、ショックを受けました。","bad news → <b>shocked（ショックを受けた）</b>"],
+["The train was ___ because of the heavy snow.","delayed","developed","decided","delivered","大雪のため電車が遅れました。","大雪 → <b>delayed（遅れた）</b>"],
+["He spoke so ___ that I couldn't hear him.","quietly","loudly","clearly","carefully","彼はとても小さな声で話したので、聞こえませんでした。","聞こえなかった → <b>quietly（静かに）</b>"],
+["Our team won the game. It was a great ___.","success","service","sentence","science","私たちのチームは試合に勝ちました。大成功でした。","勝った → <b>success（成功）</b>"],
+["If you have any questions, please feel ___ to ask me.","free","safe","happy","sure","質問があれば、遠りょなく聞いてください。","<b>feel free to ～</b>（遠りょなく～する）"],
+["Mary has a lot of ___ in teaching children.","experience","experiment","exercise","expression","メアリーは子どもに教える経験が豊富です。","<b>experience（経験）</b>"],
+["What are your ___ about this plan?","opinions","customers","directions","contents","この計画についてあなたの意見は何ですか。","<b>opinion（意見）</b>"],
+["I'll call you as ___ as I get home.","soon","long","well","much","家に着いたらすぐに電話します。","<b>as soon as ～</b>（～するとすぐに）"],
+["Turn off the TV ___ you go to bed.","before","since","unless","while","寝る前にテレビを消しなさい。","「～する前に」→ <b>before</b>"],
+["I've been studying English ___ three hours.","for","since","during","from","私は3時間ずっと英語を勉強しています。","期間「～の間」→ <b>for</b>"],
+["It ___ me two hours to finish my homework.","took","made","spent","needed","宿題を終えるのに2時間かかりました。","<b>It takes 人 時間 to ～</b>（人が～するのに時間がかかる）"],
+["I ___ two hours doing my homework.","spent","took","used","paid","私は宿題をするのに2時間を使いました。","<b>spend 時間 ～ing</b>（～して時間を過ごす）"],
+["I'm looking ___ to the school trip.","forward","up","down","after","修学旅行を楽しみにしています。","<b>look forward to ～</b>（～を楽しみにする）"],
+["Kate gave ___ eating sweets to stay healthy.","up","in","out","off","ケイトは健康でいるためにあまい物を食べるのをやめました。","<b>give up ～ing</b>（～するのをやめる）"],
+["Please fill ___ this form.","in","at","on","by","この用紙に記入してください。","<b>fill in</b>（記入する）"],
+["The concert was put ___ until next month because of the rain.","off","on","out","up","雨のため、コンサートは来月に延期されました。","<b>put off</b>（延期する）"],
+["I ran ___ my old teacher at the station.","into","over","out","away","駅で昔の先生にばったり会いました。","<b>run into ～</b>（～にばったり会う）"],
+["The festival takes ___ every August.","place","part","care","turns","その祭りは毎年8月に行われます。","<b>take place</b>（行われる）"],
+["My sister caught a ___, so she stayed in bed.","cold","fever","pain","cough","姉はかぜをひいたので、ベッドで寝ていました。","<b>catch a cold</b>（かぜをひく）"],
+["My grandmother lives ___. She has no family in her house.","alone","along","almost","already","祖母は一人で暮らしています。家に家族はいません。","<b>alone（一人で）</b>"],
+["I'm ___ tired to walk any more.","too","so","very","such","疲れすぎて、もうこれ以上歩けません。","<b>too ～ to …</b>（～すぎて…できない）"],
+["Our school has a ___ of 600 students.","total","amount","price","size","私たちの学校には全部で600人の生徒がいます。","<b>a total of ～</b>（全部で～）"],
+["She ___ her keys and couldn't open the door.","lost","found","bought","kept","彼女はかぎをなくして、ドアを開けられませんでした。","開けられない → <b>lost（なくした）</b>"],
+["My father ___ to work by train every day.","commutes","communicates","competes","complains","父は毎日電車で通勤しています。","<b>commute（通勤する）</b>"],
+["This shirt is too expensive. Do you have a ___ one?","cheaper","higher","heavier","harder","このシャツは高すぎます。もっと安いのはありますか。","高すぎる → <b>cheaper（もっと安い）</b>"],
+["Look at the ___. It says the museum opens at nine.","sign","sound","smell","shape","あの看板を見て。博物館は9時に開くと書いてあるよ。","書いてある → <b>sign（看板・標識）</b>"],
+["Ken is ___ in history. He reads history books every day.","interested","interesting","interest","interests","ケンは歴史に興味があります。毎日歴史の本を読んでいます。","人が「興味をもっている」→ <b>interested</b>"],
+["I was ___ by the beautiful view.","impressed","impressive","impress","impressing","私は美しいけしきに感動しました。","人が「感動した」→ <b>impressed</b>"],
+["Many ___ visit Kyoto every year.","tourists","traditions","traffic","temperatures","毎年たくさんの観光客が京都をおとずれます。","おとずれる人 → <b>tourists（観光客）</b>"],
+["The ___ today will be 30 degrees.","temperature","climate","season","forecast","今日の気温は30度になるでしょう。","30度 → <b>temperature（気温）</b>"],
+["Please be ___ when you cross the street.","careful","careless","carefully","care","道を渡るときは気をつけてください。","be のあとは形容詞 → <b>careful</b>"],
+["I'm afraid I can't come to the party. I have other ___.","plans","places","prizes","prices","残念ですがパーティーには行けません。ほかの予定があります。","<b>plan（予定）</b>"],
+["We had a ___ time at the amusement park.","wonderful","wonder","wondering","wonderfully","遊園地ですばらしい時間を過ごしました。","time を説明 → 形容詞 <b>wonderful</b>"],
+["There was a big ___ on the highway, and two cars were damaged.","accident","audience","advantage","appointment","高速道路で大きな事故があり、2台の車がこわれました。","車がこわれた → <b>accident（事故）</b>"],
+["I have a dentist ___ at three o'clock.","appointment","apartment","agreement","announcement","3時に歯医者の予約があります。","人と会う約束・予約 → <b>appointment</b>"],
+["The library is ___ for everyone. You don't have to pay.","free","full","fair","fine","図書館はだれでも無料です。お金をはらう必要はありません。","はらわなくてよい → <b>free（無料の）</b>"],
+["Tom is taller than any ___ boy in his class.","other","another","others","else","トムはクラスのほかのどの男の子よりも背が高いです。","<b>比較級 ＋ than any other ＋ 単数名詞</b>"],
+["Please ___ your shoes before you enter the house.","take off","put on","turn off","get off","家に入る前にくつをぬいでください。","<b>take off</b>（ぬぐ）"],
+["Could you ___ the window? It's hot in here.","open","close","break","clean","窓を開けてくれますか。ここは暑いです。","暑い → <b>open（開ける）</b>"],
+["My brother is good at ___ pictures.","drawing","draw","drew","to draw","兄は絵をかくのが得意です。","前置詞 at のあとは ing形 → <b>drawing</b>"],
+["We must take ___ of our health.","care","part","place","turns","私たちは健康に気をつけなければなりません。","<b>take care of ～</b>（～を大切にする）"],
+["The doctor told me to ___ more vegetables.","eat","eating","ate","eaten","医者は私にもっと野菜を食べるように言いました。","<b>tell 人 to ＋ 原形</b>"],
+["Our teacher ___ us a lot of homework every day.","gives","takes","makes","says","先生は毎日たくさんの宿題を出します。","宿題を出す → <b>give</b>"],
+["My sister ___ me with my homework last night.","helped","told","spoke","listened","昨夜、姉が宿題を手伝ってくれました。","<b>help 人 with ～</b>（人の～を手伝う）"],
+["We ___ to the beach if it's sunny tomorrow.","will go","went","have gone","were going","明日晴れたら、海に行きます。","明日のこと → <b>will go</b>（if の中は現在形）"],
+["I have a lot of homework, so I can't go out ___.","tonight","yesterday","last night","ago","宿題がたくさんあるので、今夜は出かけられません。","can't（これから）→ <b>tonight</b>"],
+["My father asked me ___ wash his car.","to","for","at","by","父は私に車を洗うようにたのみました。","<b>ask 人 to ～</b>（人に～するようたのむ）"]];
+const VOCAB_S=[
+["You had ___ go to bed early tonight.","better","best","more","well","今夜は早く寝たほうがいいですよ。","<b>had better ＋ 原形</b>（～したほうがよい）"],
+["I used ___ play tennis when I was young.","to","for","at","with","私は若いころよくテニスをしたものです。","<b>used to ＋ 原形</b>（以前はよく～した）"],
+["He is used to ___ up early.","getting","get","got","gets","彼は早起きすることに慣れています。","<b>be used to ～ing</b>（～することに慣れている）"],
+["This is the house ___ my grandfather was born.","where","which","what","who","ここは祖父が生まれた家です。","場所を説明し、後ろの文に足りないものがない → <b>where</b>"],
+["___ I said is true.","What","That","Which","Who","私が言ったことは本当です。","「～すること・もの」→ <b>What</b>"],
+["I have a friend ___ father is a pilot.","whose","who","which","what","私にはお父さんがパイロットの友だちがいます。","「その人の～」→ <b>whose</b>"],
+["The language ___ in Brazil is Portuguese.","spoken","speaking","speaks","spoke","ブラジルで話されている言語はポルトガル語です。","「～される」→ 過去分詞 <b>spoken</b>"],
+["Do you know the girl ___ with Tom?","talking","talks","talked","to talk","トムと話している女の子を知っていますか。","「～している」→ <b>talking</b>"],
+["I wish I ___ a car.","had","have","has","having","車を持っていたらなあ。","現実とちがう願い → <b>I wish ＋ 過去形</b>"],
+["If I ___ you, I would study harder.","were","am","is","be","もし私があなたなら、もっと一生けんめい勉強するでしょう。","仮定（もし～なら）→ <b>If I were</b>"],
+["The window was broken ___ someone last night.","by","with","from","of","昨夜、窓がだれかに割られました。","受け身の「～によって」→ <b>by</b>"],
+["This song makes me ___ happy.","feel","to feel","feeling","felt","この歌を聞くと幸せな気持ちになります。","<b>make 人 ＋ 原形</b>（人に～させる）"],
+["My mother let me ___ my friend's house.","visit","to visit","visiting","visited","母は私が友だちの家に行くのを許してくれました。","<b>let 人 ＋ 原形</b>（人に～させてあげる）"],
+["Not only Tom ___ also his sister can speak French.","but","and","or","so","トムだけでなく妹もフランス語を話せます。","<b>not only A but also B</b>（AだけでなくBも）"],
+["You can have ___ tea or coffee.","either","neither","both","whether","紅茶かコーヒーのどちらかをどうぞ。","<b>either A or B</b>（AかBのどちらか）"],
+["___ of my parents can drive. They always take the bus.","Neither","Either","Both","Each","両親はどちらも運転できません。いつもバスに乗ります。","2人とも～ない → <b>Neither</b>"],
+["I'll lend you this book ___ you promise to return it.","if","unless","though","until","返すと約束するなら、この本を貸してあげます。","条件「もし～なら」→ <b>if</b>"],
+["You can't enter this room ___ you have a key.","unless","if","because","since","かぎを持っていなければ、この部屋には入れません。","「～しない限り」→ <b>unless</b>"],
+["It is said ___ this temple was built 500 years ago.","that","what","which","who","この寺は500年前に建てられたと言われています。","<b>It is said that ～</b>（～と言われている）"],
+["The movie was ___ boring that I fell asleep.","so","such","too","very","その映画はとても退屈だったので、眠ってしまいました。","<b>so ＋ 形容詞 ＋ that …</b>"],
+["It was ___ a hot day that we went swimming.","such","so","too","very","とても暑い日だったので、泳ぎに行きました。","<b>such ＋ a ＋ 形容詞 ＋ 名詞 ＋ that …</b>"],
+["My father asked me ___ I was busy.","if","that","what","which","父は私にいそがしいかどうかたずねました。","「～かどうか」→ <b>if</b>"],
+["You are a student, ___ you?","aren't","don't","isn't","weren't","あなたは学生ですよね。","付加疑問：are → <b>aren't you?</b>"],
+["Let's go shopping, ___ we?","shall","will","don't","do","買い物に行きましょうよ。","Let's ～ の付加疑問 → <b>shall we?</b>"],
+["I have been ___ for my glasses all morning.","looking","looked","look","to look","午前中ずっとめがねをさがしています。","現在完了進行形 have been ＋ <b>ing</b>"],
+["By the time we got to the station, the train had already ___.","left","leave","leaving","leaves","私たちが駅に着いたときには、電車はもう出発していました。","過去完了 had ＋ 過去分詞 → <b>left</b>"],
+["The man ___ I met yesterday is a famous writer.","whom","whose","which","what","昨日私が会った男の人は有名な作家です。","人を説明し「～を」にあたる → <b>whom</b>"],
+["This is the reason ___ I came here.","why","which","what","whose","これが私がここに来た理由です。","the reason（理由）を説明 → <b>why</b>"],
+["I'll never forget the day ___ I first met you.","when","which","what","whose","初めてあなたに会った日を決して忘れません。","the day（日）を説明 → <b>when</b>"],
+["Please tell me what ___.","you want","do you want","want you","you wanting","何がほしいか教えてください。","文の中の疑問文 → <b>疑問詞 ＋ 主語 ＋ 動詞</b>"],
+["I don't know whether he ___ tomorrow.","will come","come","coming","to come","彼が明日来るかどうかわかりません。","whether（～かどうか）のあとはふつうの文 → <b>will come</b>"],
+["The children were made ___ their room.","to clean","clean","cleaning","cleaned","子どもたちは部屋をそうじさせられました。","make 人 ＋ 原形 の受け身は <b>be made to ～</b>"],
+["I heard someone ___ my name.","call","to call","called","calls","だれかが私の名前を呼ぶのが聞こえました。","<b>hear 人 ＋ 原形</b>（人が～するのが聞こえる）"],
+["I saw a cat ___ across the road.","running","runs","ran","to run","ねこが道を走って渡っているのが見えました。","<b>see 物 ～ing</b>（～しているのが見える）"],
+["I had my hair ___ yesterday.","cut","cutting","to cut","cuts","昨日、髪を切ってもらいました。","<b>have 物 ＋ 過去分詞</b>（物を～してもらう）"],
+["This book is worth ___.","reading","to read","read","reads","この本は読む価値があります。","<b>be worth ～ing</b>（～する価値がある）"],
+["I couldn't help ___ when I saw his face.","laughing","laugh","to laugh","laughed","彼の顔を見て、笑わずにはいられませんでした。","<b>can't help ～ing</b>（～せずにはいられない）"],
+["Would you mind ___ the window?","opening","to open","open","opened","窓を開けていただけませんか。","<b>mind ～ing</b>（～するのをいやがる）"],
+["I'm thinking ___ studying abroad.","about","to","at","for","留学しようかと考えています。","<b>think about ～ing</b>（～することを考える）"],
+["Instead ___ going out, we stayed home.","of","for","to","from","出かけるかわりに、私たちは家にいました。","<b>instead of ～</b>（～のかわりに）"],
+["According ___ the news, a big typhoon is coming.","to","for","with","at","ニュースによると、大きな台風が近づいています。","<b>according to ～</b>（～によると）"],
+["Thanks ___ your help, I finished the work.","to","for","with","of","あなたの助けのおかげで、仕事を終えられました。","<b>thanks to ～</b>（～のおかげで）"],
+["We were able to win ___ our coach's advice.","because of","because","so","although","コーチのアドバイスのおかげで勝つことができました。","名詞の前の「～のために」→ <b>because of</b>"],
+["___ it was raining hard, the game continued.","Although","Because","Unless","If","雨が強く降っていたけれど、試合は続きました。","「～だけれども」→ <b>Although</b>"],
+["Speak louder so ___ everyone can hear you.","that","as","what","which","みんなに聞こえるように、もっと大きな声で話して。","<b>so that ～</b>（～するように）"],
+["Each country has its ___ culture.","own","self","only","alone","それぞれの国には独自の文化があります。","<b>its own ～</b>（それ自身の～）"],
+["The number of students ___ increasing.","is","are","be","were","生徒の数が増えています。","the number of ～（～の数）は単数あつかい → <b>is</b>"],
+["A lot of trees ___ cut down every year.","are","is","have","do","毎年たくさんの木が切りたおされています。","複数の受け身 → <b>are</b> ＋ 過去分詞"],
+["The bridge ___ built next year.","will be","is","was","has been","その橋は来年建てられます。","未来の受け身 → <b>will be</b> ＋ 過去分詞"],
+["This problem can ___ solved easily.","be","is","being","been","この問題はかんたんに解決できます。","助動詞の受け身 → <b>can be</b> ＋ 過去分詞"],
+["English has ___ taught at this school for 50 years.","been","be","being","was","この学校では50年間英語が教えられてきました。","現在完了の受け身 → <b>has been</b> ＋ 過去分詞"],
+["It's kind ___ you to help me.","of","for","to","with","手伝ってくれてありがとう（親切ですね）。","人の性質をいうとき → <b>It's kind of 人 to ～</b>"],
+["I want you ___ my mother.","to meet","meet","meeting","met","あなたに私の母に会ってほしいです。","<b>want 人 to ～</b>（人に～してほしい）"],
+["My teacher advised me ___ more books.","to read","read","reading","reads","先生は私にもっと本を読むようにすすめました。","<b>advise 人 to ～</b>（人に～するよう助言する）"],
+["I found the book very ___.","interesting","interested","interest","interestingly","その本はとてもおもしろいとわかりました。","物が「おもしろい」→ <b>interesting</b>"],
+["He kept ___ for two hours.","talking","to talk","talk","talked","彼は2時間話し続けました。","<b>keep ～ing</b>（～し続ける）"],
+["Remember ___ the door when you leave.","to lock","locking","lock","locked","出かけるときはドアにかぎをかけるのを忘れないで。","これからすること → <b>remember to ～</b>"],
+["I'm sorry I forgot ___ you back.","to call","calling","call","called","折り返し電話するのを忘れてごめんなさい。","するべきことを忘れた → <b>forget to ～</b>"],
+["The more you practice, the ___ you will become.","better","good","best","well","練習すればするほど、上手になります。","<b>the 比較級 ～, the 比較級 …</b>（～すればするほど…）"]];
+const TALK_B=[
+["A: I'm going to the supermarket. Do you need anything?<br>B: ___ I want to make sandwiches.","Could you buy some bread?","I went there yesterday.","It's next to the bank.","I'm not hungry.","A：スーパーに行くけど、何かいる？ B：パンを買ってきてくれる？ サンドイッチを作りたいの。","サンドイッチを作りたい → パンをたのむ"],
+["A: How do you like your new school?<br>B: ___ My classmates are really nice.","I like it a lot.","It's far from here.","I walk there.","It's very old.","A：新しい学校はどう？ B：とても気に入っているよ。クラスメートがすごくやさしいんだ。","How do you like ～?（～はどう）→ 感想"],
+["A: Excuse me. Do you know where the city hall is?<br>B: ___ I'm a stranger here.","Sorry, I don't.","Sure, follow me.","It's open today.","Yes, it is.","A：すみません。市役所がどこか知っていますか。B：ごめんなさい、知りません。このあたりは初めてなんです。","このあたりは初めて → 知らない"],
+["A: Have you finished reading the book I lent you?<br>B: ___ I'll return it tomorrow.","Yes, just yesterday.","Not at all.","No, I've never read it.","I'll buy one.","A：貸した本はもう読み終わった？ B：うん、ちょうど昨日。明日返すね。","明日返す → 読み終わった"],
+["A: You don't look well. What's wrong?<br>B: ___","I think I have a fever.","I'm doing great.","I got a new bike.","It's my birthday.","A：具合が悪そうだね。どうしたの？ B：熱があるみたい。","具合が悪そう → 体調を答える"],
+["A: Would you like to join us for dinner tonight?<br>B: ___ But I have to finish my report.","I'd like to.","Yes, I'm free.","Sure, what time?","Thanks, I'll be there.","A：今夜いっしょに夕食はどう？ B：行きたいんだけど。でもレポートを終わらせないといけないんだ。","But ～ → 行きたいけれど行けない"],
+["A: How long does it take to get to the airport?<br>B: ___","About an hour by bus.","It's very big.","At three o'clock.","Twice a day.","A：空港までどのくらいかかりますか。B：バスで約1時間です。","How long（どのくらい）→ かかる時間"],
+["A: I forgot my lunch today.<br>B: ___","You can share mine.","Me neither.","It was delicious.","I'll make dinner.","A：今日お弁当を忘れちゃった。B：私のを分けてあげるよ。","お弁当がない人へ → 分けてあげる"],
+["A: What do you usually do on weekends?<br>B: ___","I often go hiking with my father.","I went to the zoo.","I'll be busy.","I'm at home now.","A：週末はふだん何をしているの？ B：よく父とハイキングに行くよ。","usually（ふだん）→ 現在形で習慣を答える"],
+["A: Hello. I'd like to make a reservation for tonight.<br>B: ___","For how many people?","How was your meal?","Here's your change.","Enjoy your stay.","A：もしもし。今夜の予約をしたいのですが。B：何名様ですか。","予約の電話 → 人数をたずねる"],
+["A: Can you help me carry these boxes?<br>B: ___ Where do you want to put them?","No problem.","I'm sorry.","No, thank you.","That's too bad.","A：この箱を運ぶのを手伝ってくれる？ B：いいよ。どこに置きたいの？","置き場所を聞く → 引き受けている"],
+["A: I heard you won the speech contest.<br>B: ___ I practiced every day.","Yes, I was lucky.","No, I didn't enter.","I'll do my best.","I'm going to try.","A：スピーチコンテストで優勝したって聞いたよ。B：うん、運がよかったよ。毎日練習したんだ。","優勝した → Yes"],
+["A: Which train should I take to get to Kyoto?<br>B: ___","Take the express on Track 3.","It leaves at noon.","It's 2,000 yen.","Kyoto is beautiful.","A：京都へ行くにはどの電車に乗ればいいですか。B：3番線の急行に乗ってください。","Which train → 乗る電車を答える"],
+["A: Are you going to the festival this weekend?<br>B: ___ I have to visit my grandmother.","I wish I could.","Of course I am.","It starts at six.","I went last year.","A：今週末のお祭りに行く？ B：行けたらいいんだけど。祖母の家に行かなきゃいけないの。","祖母の家に行く → 行けない"],
+["A: This soup is a little cold.<br>B: ___","I'll heat it up for you.","It's delicious.","I made it yesterday.","I like soup.","A：このスープ、少し冷めてるね。B：温めてあげるね。","冷めている → 温める"],
+["A: What time does the movie start?<br>B: ___ We have plenty of time.","Not until seven.","It was great.","About two hours.","At the theater.","A：映画は何時に始まるの？ B：7時までは始まらないよ。時間はたっぷりあるよ。","時間がたっぷり → まだ始まらない"],
+["A: I can't decide what to buy for my sister.<br>B: ___","How about a scarf?","She's in Osaka.","She's twenty.","I bought a book.","A：妹に何を買うか決められないの。B：スカーフはどう？","迷っている人へ → 提案する"],
+["A: Do you mind if I open the window?<br>B: ___ It's hot in here.","Not at all.","Yes, I do.","Yes, please don't.","I'm sorry.","A：窓を開けてもかまいませんか。B：ええ、どうぞ。ここは暑いですね。","Do you mind if ～?（～してもかまわない？）に「どうぞ」→ <b>Not at all.</b>"],
+["A: Is this the way to the station?<br>B: ___ You should go back to the corner.","I'm afraid not.","Yes, it is.","That's right.","Go straight.","A：駅へはこの道でいいですか。B：残念ですがちがいます。角までもどってください。","もどって → この道ではない"],
+["A: How was your trip to Hokkaido?<br>B: ___ The food was amazing.","I had a great time.","I'll go next week.","By plane.","For five days.","A：北海道旅行はどうだった？ B：すごく楽しかったよ。食べ物が最高だった。","How was ～? → 感想"],
+["A: Could you turn down the music?<br>B: ___ Is it too loud?","Oh, sorry.","You're welcome.","Sure, I'll turn it up.","I like music.","A：音楽の音を小さくしてくれる？ B：あ、ごめん。うるさすぎた？","注意された → あやまる"],
+["A: Let's take a taxi. We're late.<br>B: ___ The station is just around the corner.","We can walk.","Good idea.","I'll call one.","Yes, let's.","A：タクシーに乗ろう。遅れてるよ。B：歩けるよ。駅はすぐそこの角だから。","駅はすぐそこ → 歩ける"],
+["A: My computer stopped working.<br>B: ___","Why don't you ask your brother to check it?","I bought it last year.","It's very fast.","I use it every day.","A：パソコンが動かなくなっちゃった。B：お兄さんに見てもらったら？","困っている人へ → 提案する"],
+["A: What did the doctor say?<br>B: ___","She told me to rest for a few days.","I'm going to see her.","She's very kind.","At the hospital.","A：お医者さんは何て言ってた？ B：数日休むように言われたよ。","What did ～ say → 言われた内容"],
+["A: Hi, Lisa. Long time no see!<br>B: ___ How have you been?","Yes, it's been a while.","Nice to meet you.","See you later.","Good night.","A：やあ、リサ。久しぶり！ B：ほんと、久しぶりね。元気だった？","久しぶりのあいさつへの返事"],
+["A: Shall I call you a taxi?<br>B: ___ My father will pick me up.","No, that's OK.","Yes, please.","Sure, go ahead.","Here you are.","A：タクシーを呼びましょうか。B：いいえ、だいじょうぶです。父がむかえに来てくれます。","むかえが来る → ことわる"],
+["A: I'm going to cook dinner tonight.<br>B: ___ I'll help you.","Really? That's nice.","Did you?","I'm full.","Not tonight.","A：今夜は私が夕食を作るね。B：本当？ うれしいな。手伝うよ。","手伝う → 喜んでいる"],
+["A: The museum is closed today.<br>B: ___ Let's come back tomorrow.","That's a shame.","Great!","Here we are.","Thank goodness.","A：博物館は今日休みだよ。B：残念。明日また来よう。","休み → 残念"],
+["A: Whose turn is it to clean the room?<br>B: ___ I did it last week.","It's yours.","It's mine.","It's clean.","It's Sunday.","A：部屋のそうじはだれの番？ B：あなたの番だよ。先週は私がやったもの。","先週自分がやった → 相手の番"],
+["A: Can I try this jacket on?<br>B: ___ The fitting room is over there.","Of course.","I'm afraid not.","It's 5,000 yen.","It's too small.","A：このジャケットを試着してもいいですか。B：もちろんです。試着室はあちらです。","試着室を案内 → 許可"],
+["A: How often do you practice the piano?<br>B: ___","Every day after school.","For three years.","At my house.","With my teacher.","A：ピアノはどのくらい練習するの？ B：毎日放課後に。","How often（回数）→ every day"],
+["A: I'm sorry, but I broke your cup.<br>B: ___ It was an old one.","Don't worry about it.","Thank you very much.","I'm glad to hear that.","You did a good job.","A：ごめんなさい、あなたのカップを割っちゃった。B：気にしないで。古いものだったから。","あやまられた → 気にしないで"],
+["A: Do you have this T-shirt in a smaller size?<br>B: ___","Let me check.","It looks good on you.","It's on sale.","We open at ten.","A：このTシャツのもっと小さいサイズはありますか。B：確認しますね。","在庫をたずねられた → 確認する"],
+["A: Where should we meet tomorrow?<br>B: ___","How about in front of the library?","At ten o'clock.","Tomorrow is fine.","With Ken.","A：明日どこで会おうか。B：図書館の前はどう？","Where → 場所を提案"],
+["A: I've lost my phone.<br>B: ___","When did you last use it?","It's a nice phone.","I have two phones.","Call me later.","A：スマホをなくしちゃった。B：最後に使ったのはいつ？","なくした人へ → 手がかりをたずねる"]];
+const TALK_S=[
+["A: Mom, can I go to Mike's house after dinner?<br>B: ___ It gets dark early these days.","I don't think that's a good idea.","Sure, have fun.","Dinner is ready.","He's very kind.","A：お母さん、夕食のあとマイクの家に行ってもいい？ B：それはよくないと思うわ。最近は暗くなるのが早いから。","暗くなるのが早い → 反対している"],
+["A: Excuse me. Is there a bank near here?<br>B: There's one on Green Street.<br>A: ___<br>B: About five minutes on foot.","How far is it from here?","What time does it open?","Is it a big bank?","Which bank is it?","A：すみません。この近くに銀行はありますか。B：グリーン通りにあります。A：ここからどのくらいですか。B：歩いて約5分です。","歩いて5分 → 距離をたずねた"],
+["A: I'm thinking of buying a new laptop.<br>B: ___<br>A: Something light that I can carry to school.","What kind are you looking for?","When will you buy it?","Where did you buy it?","Do you like computers?","A：新しいノートパソコンを買おうと思っているんだ。B：どんなのをさがしているの？ A：学校に持っていける軽いもの。","Something light → 種類を聞かれた"],
+["A: Hello, Sakura Restaurant.<br>B: Hi. I'd like to book a table for Friday.<br>A: ___<br>B: Four, please.","How many people will be coming?","What time would you like?","What would you like to eat?","Where are you calling from?","A：はい、さくらレストランです。B：金曜日に席を予約したいのですが。A：何名様ですか。B：4人です。","Four → 人数を聞かれた"],
+["A: Did you hear that our math teacher is leaving?<br>B: ___ When did you hear that?","No, I didn't.","Yes, I'll be there.","That's a good idea.","I'm good at math.","A：数学の先生がやめるって聞いた？ B：ううん、聞いてない。いつ聞いたの？","いつ聞いたの → 知らなかった"],
+["A: Why don't we go to the new aquarium on Sunday?<br>B: ___<br>A: Then how about Saturday?","I have a piano lesson that day.","That sounds great.","The aquarium is big.","I like fish.","A：日曜日に新しい水族館に行かない？ B：その日はピアノのレッスンがあるんだ。A：じゃあ土曜日はどう？","別の日を提案 → 日曜はだめ"],
+["A: Can you tell me how to get to the stadium?<br>B: ___ You can't miss it.","Go straight and turn left at the second light.","It's very large.","The game starts at six.","I'm a big fan.","A：スタジアムへの行き方を教えてくれますか。B：まっすぐ行って2つ目の信号を左です。すぐわかりますよ。","how to get to → 道順"],
+["A: I'm sorry I'm late. The train stopped for twenty minutes.<br>B: ___ We haven't started yet.","Don't worry.","That's great.","I'll be late too.","See you tomorrow.","A：遅れてごめん。電車が20分止まったんだ。B：心配しないで。まだ始めていないから。","まだ始めていない → 気にしないで"],
+["A: Do you know when the next bus comes?<br>B: ___ Let me check the timetable.","I'm not sure.","In five minutes.","It's bus number 3.","It's very crowded.","A：次のバスがいつ来るか知ってる？ B：よくわからないな。時刻表を見てみるね。","時刻表を確認 → 知らない"],
+["A: How was the job interview?<br>B: ___ They asked me a lot of difficult questions.","It was harder than I expected.","It was really easy.","It's next Monday.","I'll do my best.","A：面接はどうだった？ B：思ったよりむずかしかった。むずかしい質問をたくさんされたよ。","むずかしい質問 → むずかしかった"],
+["A: I can't find my wallet anywhere.<br>B: ___<br>A: Yes, but it wasn't there.","Did you look in your car?","What color is it?","How much was in it?","When did you buy it?","A：さいふがどこにもないの。B：車の中は見た？ A：うん、でもなかった。","Yes, but it wasn't there → さがした場所を聞かれた"],
+["A: Are you coming to the soccer game tomorrow?<br>B: ___ I have to study for a test.","I'm afraid not.","Of course.","It starts at two.","I like soccer.","A：明日のサッカーの試合に来る？ B：残念だけど行けない。テスト勉強をしないといけないんだ。","勉強しないといけない → 行けない"],
+["A: This printer isn't working again.<br>B: ___<br>A: I already did, but it didn't help.","Have you tried turning it off and on?","When did you buy it?","I'll print it later.","It's a new model.","A：このプリンター、また動かないよ。B：電源を切ってまた入れてみた？ A：もうやったけど、だめだった。","I already did → 何かするよう提案された"],
+["A: Thank you for coming to my party.<br>B: ___ I had a wonderful time.","Thank you for inviting me.","You're welcome to come.","I hope you can come.","Sorry I couldn't come.","A：パーティーに来てくれてありがとう。B：招待してくれてありがとう。すごく楽しかったよ。","来てくれてありがとう → 招待へのお礼"],
+["A: Ms. Brown, may I ask you a question about the homework?<br>B: ___ What is it?","Sure.","I'm busy.","No, you may not.","It's due tomorrow.","A：ブラウン先生、宿題について質問してもいいですか。B：いいですよ。何ですか。","What is it? → 受け入れている"],
+["A: Would you like something to drink?<br>B: ___ Just water, please.","Yes, thank you.","No, I'm full.","I'd like a hamburger.","I don't drink water.","A：何か飲み物はいかがですか。B：はい、ありがとう。お水だけお願いします。","水をたのむ → Yes"],
+["A: Our flight has been canceled because of the storm.<br>B: ___<br>A: We'll have to stay one more night.","What are we going to do?","That's great news.","When do we arrive?","Let's get on the plane.","A：あらしで飛行機が欠航になったよ。B：どうしよう？ A：もう1泊しないといけないね。","もう1泊 → どうするか聞かれた"],
+["A: I'd like to return this sweater.<br>B: ___<br>A: It's too small for me.","Is there something wrong with it?","How would you like to pay?","Would you like a bag?","It's on sale today.","A：このセーターを返品したいのですが。B：何か問題がありましたか。A：私には小さすぎるんです。","小さすぎる → 理由を聞かれた"],
+["A: You speak French very well.<br>B: ___<br>A: Where did you learn it?<br>B: In Paris. I lived there for three years.","Thank you. I've been practicing a lot.","No, I don't.","You're welcome.","I can't speak it.","A：フランス語がとても上手ですね。B：ありがとう。たくさん練習してきたんです。A：どこで習ったのですか。B：パリです。3年間住んでいました。","ほめられた → お礼"],
+["A: Jack, have you seen my glasses?<br>B: ___<br>A: Oh, there they are. Thanks.","Aren't they on your head?","I don't wear glasses.","They look expensive.","I bought new ones.","A：ジャック、私のめがね見なかった？ B：頭の上にあるんじゃない？ A：あ、あった。ありがとう。","there they are → 場所を教えてもらった"],
+["A: I wanted to go to the concert, but the tickets are sold out.<br>B: ___ I have an extra one.","You're in luck.","Let's go home.","I'm busy that day.","The concert was boring.","A：コンサートに行きたかったけど、チケットが売り切れなの。B：運がいいね。1枚余分に持っているよ。","余分がある → 運がいい"],
+["A: Excuse me, sir. You dropped this.<br>B: ___ I didn't notice.","Oh, thank you very much.","No, I didn't.","You're welcome.","That's not mine.","A：すみません。これを落としましたよ。B：あ、どうもありがとう。気づきませんでした。","落とし物を拾ってもらった → お礼"],
+["A: How about going to the mountains this summer?<br>B: ___ I prefer the beach.","I'm not really interested.","That's a great idea.","I've never been there.","How about you?","A：この夏は山に行かない？ B：あまり興味がないな。海のほうがいいよ。","海のほうがいい → 山は気がすすまない"],
+["A: The library will be closed for a week.<br>B: ___<br>A: They're painting the walls.","Why is that?","When does it open?","Where is it?","How many books do they have?","A：図書館が1週間休みになるよ。B：どうして？ A：かべをぬりかえるんだって。","かべをぬる → 理由を聞かれた"],
+["A: Do you want me to drive you home?<br>B: ___ My house is just around the corner.","Thanks, but I can walk.","Yes, please. That would help.","I don't have a car.","Do you know the way?","A：家まで車で送ろうか。B：ありがとう、でも歩けるよ。家はすぐそこだから。","家はすぐそこ → ことわる"],
+["A: Excuse me. I think you're sitting in my seat.<br>B: ___<br>A: It says 12A.","Oh, really? What does your ticket say?","This is a nice seat.","Where are you going?","I'm not tired.","A：すみません。私の席にすわっていると思うのですが。B：え、本当ですか。チケットには何と書いてありますか。A：12Aです。","It says 12A → チケットの内容を聞かれた"],
+["A: Can you recommend a good restaurant around here?<br>B: ___ The pasta there is excellent.","Try Luigi's on Main Street.","I usually cook at home.","I'm not hungry now.","It's lunchtime.","A：このあたりでよいレストランを教えてくれますか。B：メイン通りのルイージの店に行ってみて。パスタが最高ですよ。","recommend → 店をすすめる"],
+["A: Mom, I got 100 on my English test!<br>B: ___ All that studying paid off.","Good for you!","What a shame!","Don't worry.","Be careful.","A：お母さん、英語のテストで100点とったよ！ B：よくやったわね！ 勉強したかいがあったわね。","よい知らせ → <b>Good for you!</b>"],
+["A: Are you ready to order?<br>B: ___<br>A: Sure. Take your time.","Can we have a few more minutes?","I'll have the steak.","The check, please.","It was delicious.","A：ご注文はお決まりですか。B：もう少し時間をもらえますか。A：もちろんです。ごゆっくりどうぞ。","Take your time → 時間がほしいと言った"],
+["A: I've been feeling tired lately.<br>B: ___<br>A: Only about five hours a night.","How much sleep are you getting?","What did you eat?","When did you get home?","How old are you?","A：最近疲れているんだ。B：どのくらい寝ているの？ A：1晩5時間くらいしか。","5時間 → 睡眠時間を聞かれた"],
+["A: Hi, I'm calling about the part-time job.<br>B: ___<br>A: Yes, I can start next week.","Are you available to start soon?","How did you find us?","Where do you live?","How old are you?","A：もしもし、アルバイトの件でお電話しました。B：すぐに働き始められますか。A：はい、来週から始められます。","来週から始められる → 開始時期を聞かれた"],
+["A: Excuse me. Where can I buy a ticket?<br>B: ___","From the machine over there.","At three thirty.","It's 300 yen.","Platform 2.","A：すみません。切符はどこで買えますか。B：あそこの機械で買えます。","Where → 買える場所"],
+["A: Could you help me with my English essay?<br>B: ___ How about after lunch?","I'm busy right now, but later is fine.","Sorry, I can't help you at all.","I've already finished mine.","English is my favorite subject.","A：英語の作文を手伝ってくれる？ B：今はいそがしいけど、あとならいいよ。昼食のあとはどう？","昼食のあと → 今はだめだが後ならよい"],
+["A: It's starting to rain.<br>B: ___<br>A: Thanks. I'll bring it back tomorrow.","You can borrow my umbrella.","I forgot my umbrella.","It rained yesterday too.","I like rainy days.","A：雨が降ってきた。B：私のかさを借りていいよ。A：ありがとう。明日返すね。","明日返す → 貸してもらった"],
+["A: Which do you recommend, the chicken or the fish?<br>B: ___ It's very popular.","I'd go with the fish.","Both are expensive.","I don't like fish.","We're closed today.","A：チキンと魚、どちらがおすすめですか。B：私なら魚にします。とても人気なんです。","Which do you recommend → 一つを選んですすめる"]];
+
+const BL='<span class="bl">（　　　）</span>';
+function shuffleT(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];} return b; }
+function bankQ(it,kind){
+  const [en,ok,d1,d2,d3,jp,why]=it, ch=shuffleT([ok,d1,d2,d3]);
+  const head=kind==='talk'?'会話の（　）に入るものを選びなさい。':'（　）に入るものを選びなさい。';
+  return {type:'choice',choices:ch,answer:ch.indexOf(ok),
+    text:`${head}<span class="en">${en.replace('___',BL)}</span>`,
+    explain:`${why}<br><span class="tr">【訳】${jp}</span>`};
+}
+/* まだ出ていない問題から先に出す（全部出たら一周してリセット） */
+function pickFresh(bank,key){
+  const seen=store.get('ep_seen',{}); let used=seen[key]||[];
+  let pool=bank.filter(x=>!used.includes(x[0])); if(!pool.length){used=[];pool=bank;}
+  const it=pick(pool); used.push(it[0]); seen[key]=used; store.set('ep_seen',seen); return it;
+}
+const genVocab=lv=>bankQ(pickFresh(lv==='std'?VOCAB_S:VOCAB_B,'vocab_'+lv),'vocab');
+const genTalk=lv=>bankQ(pickFresh(lv==='std'?TALK_S:TALK_B,'talk_'+lv),'talk');
+
+/* ---------- 画面 ---------- */
+const UNITS={vocab:{name:'語い・文法',gen:genVocab,g:'英検準2級'},talk:{name:'会話文',gen:genTalk,g:'英検準2級'}};
+const LEVELS={basic:'基本',std:'標準'};
+const S={name:store.get('ep_name',''),unit:store.get('ep_unit','vocab'),level:store.get('ep_level','basic'),count:store.get('ep_count',5)};
+if(!UNITS[S.unit]) S.unit='vocab';
+/* URLで単元・レベル・問題数を指定すると、開いてすぐ1問目から始まる（例：?u=prop&lv=std&n=5） */
+const URLP=new URLSearchParams(location.search);
+const REVU=URLP.get('m');                     // ?m=all（全部）/ ?m=prop など（単元だけ）
+const DIRECT=!!UNITS[URLP.get('u')]||REVU!==null;
+if(DIRECT){
+  S.unit=URLP.get('u');
+  S.level=LEVELS[URLP.get('lv')]?URLP.get('lv'):'basic';
+  const n=+URLP.get('n'); S.count=[5,10,15].includes(n)?n:5;
+}
+/* まちがえた問題リスト（mh_miss）：まちがえると入り、やり直しで正解すると消える */
+const missList=()=>store.get('ep_miss',[]);
+function missAdd(q){const l=missList().filter(x=>x.q.text!==q.text); l.push({u:S.unit,q,t:Date.now()}); store.set('ep_miss',l.slice(-80));}
+function missDel(q){store.set('ep_miss',missList().filter(x=>x.q.text!==q.text));}
+const missOf=f=>missList().filter(x=>!f||f==='all'||x.u===f);
+function missCard(f){
+  const n=missOf(f).length;
+  return n?`<section class="card miss"><div class="mh"><b>まちがえた問題リスト</b><span><b>${n}</b> 問</span></div><p class="ms">テスト前にもう一度。正解するとリストから消えるよ</p><button class="btn pri" id="rev">まちがえた問題だけやる</button></section>`
+    :`<section class="card miss"><div class="mh"><b>まちがえた問題リスト</b><span><b>0</b> 問</span></div><p class="ms">まちがえた問題はここにたまるよ</p></section>`;
+}
+function review(f){
+  S.rf=f||'all';
+  const l=missOf(S.rf);
+  if(!l.length){ app.innerHTML=`<header class="top"><h1>まちがい直し</h1></header><section class="card"><p class="ms" style="text-align:center;font-size:16px">まちがえた問題はありません！<br>すばらしい！</p>${REVU!==null?'':'<button class="btn pri big" id="home">ホームへ</button>'}</section>`; if($('home'))$('home').onclick=home; return; }
+  Q={qs:l.slice(0,10).map(x=>x.q),us:l.slice(0,10).map(x=>x.u),i:0,res:[],rev:true};
+  quiz();
+}
+
+/* ---------- カレンダー ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const RK=['gold','silver','bronze','done'], RKN=['金','銀','銅',''];
+const RKL=['金の王冠！','トロフィー！','銅メダル！'];
+const ICON={
+  gold:`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 17 4.5 7.5l4.5 4L12 5l3 6.5 4.5-4L21 17z" fill="currentColor"/><rect x="3" y="18.5" width="18" height="2.5" rx="1" fill="currentColor"/><circle cx="4.5" cy="6.6" r="1.7" fill="currentColor"/><circle cx="12" cy="3.9" r="1.7" fill="currentColor"/><circle cx="19.5" cy="6.6" r="1.7" fill="currentColor"/></svg>`,
+  silver:`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4.2v1.4A3.6 3.6 0 0 0 7.8 10M17 5h2.8v1.4A3.6 3.6 0 0 1 16.2 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="10.9" y="12.6" width="2.2" height="4.6" fill="currentColor"/><rect x="7.5" y="17" width="9" height="4" rx="1" fill="currentColor"/></svg>`,
+  bronze:`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6.5 2h4.2l2.4 6.8H8.9zM17.5 2h-4.2l-2.4 6.8h4.2z" fill="currentColor" opacity=".65"/><circle cx="12" cy="15" r="6.6" fill="currentColor"/><path d="m12 11.4 1.1 2.3 2.5.3-1.8 1.7.5 2.5L12 17l-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="var(--card)" opacity=".9"/></svg>`
+};
+const rankOf=v=>v.r!==undefined?v.r:(v.p?0:3);   // 0金 1銀 2銅 3ふつう
+function streak(days){const d=new Date();let n=0;if(!days[dk(d)])d.setDate(d.getDate()-1);while(days[dk(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function calHTML(days){
+  const y=S.cy,m=S.cm,first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),tk=dk(new Date()),pre=`${y}-${p2(m+1)}-`;
+  let h=['日','月','火','水','木','金','土'].map((w,i)=>`<div class="wd ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('');
+  for(let i=0;i<first;i++) h+='<div></div>';
+  for(let d=1;d<=last;d++){
+    const k=pre+p2(d),v=days[k],wd=(first+d-1)%7;
+    h+=`<div class="d ${wd===0?'sun':wd===6?'sat':''} ${k===tk?'today':''} ${k>tk?'future':''} ${v?RK[rankOf(v)]:''}" aria-label="${m+1}月${d}日${v?(rankOf(v)<3?` ${RKN[rankOf(v)]}のマーク`:' 取り組んだ日'):''}">${v&&rankOf(v)<3?ICON[RK[rankOf(v)]]:''}<span>${d}</span></div>`;
+  }
+  const cnt=Object.keys(days).filter(k=>k.startsWith(pre)).length;
+  return `<div class="cal-h"><button id="cprev" aria-label="前の月">‹</button><b>${y}年 ${m+1}月</b><button id="cnext" aria-label="次の月">›</button></div>
+  <div class="cal">${h}</div>
+  <div class="cal-f"><span class="lgi gold">${ICON.gold}全問正解</span><span class="lgi silver">${ICON.silver}1問ミス</span><span class="lgi bronze">${ICON.bronze}2問ミス</span><span><i class="lg done"></i>取り組んだ日</span><span>今月 <b>${cnt}</b> 日</span></div>`;
+}
+function bindCal(days){
+  const mv=s=>{S.cm+=s;if(S.cm<0){S.cm=11;S.cy--;}if(S.cm>11){S.cm=0;S.cy++;}$('calbox').innerHTML=calHTML(days);bindCal(days);};
+  $('cprev').onclick=()=>mv(-1); $('cnext').onclick=()=>mv(1);
+}
+let Q=null;
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+
+function plain(html){
+  const d=document.createElement('div');
+  d.innerHTML=html.replace(/<br\s*\/?>/g,' ').replace(/<span class="eq">/g,'<span> ');
+  d.querySelectorAll('.frac').forEach(f=>f.replaceWith(f.dataset.t));
+  return d.textContent.replace(/\s+/g,' ').trim();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800);}
+
+function home(){
+  const hist=store.get('ep_hist',[]), days=store.get('ep_days',{}), st=streak(days), today=!!days[dk(new Date())];
+  const now=new Date(); S.cy=now.getFullYear(); S.cm=now.getMonth();
+  const seg=(id,obj,cur)=>`<div class="seg ${id==='units'?'col':''}" id="${id}">${Object.entries(obj).map(([k,v])=>`<button class="opt ${String(cur)===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>`;
+  app.innerHTML=`
+  <header class="top"><h1>英検準2級ドリル</h1><p class="sub">単元を選んで、問題をといてみよう</p></header>
+  <section class="card">
+    <div class="streak"><div>${today?'<b>今日のマーク、ついてるよ！</b><br>この調子で明日もマークをふやそう':'<b>今日はまだマークがないよ</b><br>1回といて、カレンダーにマークをつけよう'}</div><div class="sn">れんぞく<b>${st}</b>日</div></div>
+    <div id="calbox">${calHTML(days)}</div>
+  </section>
+  <section class="card">
+    <div class="lbl">単元</div>${seg('units',Object.fromEntries(Object.entries(UNITS).map(([k,u])=>[k,u.g+" "+u.name])),S.unit)}
+    <div class="lbl">レベル</div>${seg('levels',LEVELS,S.level)}
+    <div class="lbl">問題数</div>${seg('counts',{5:'5問',10:'10問',15:'15問'},S.count)}
+    <button class="btn pri big" id="start">スタート</button>
+  </section>
+  ${missCard('all')}
+  ${hist.length?`<section class="card"><h2>これまでの記録</h2><ul class="hist">${hist.slice(0,8).map(h=>`<li><span>${esc(h.date)}</span><span>${esc(h.unit)}（${esc(h.level)}）</span><b>${h.score}/${h.total}</b></li>`).join('')}</ul></section>`:''}`;
+  const bind=(id,key,conv)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=conv(b.dataset.k);store.set('ep_'+key,S[key]);$(id).querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));});
+  bind('units','unit',String);bind('levels','level',String);bind('counts','count',Number);
+  $('start').onclick=start;
+  if($('rev')) $('rev').onclick=()=>review('all');
+  bindCal(days);
+  window.scrollTo(0,0);
+}
+
+function start(){
+  const gen=UNITS[S.unit].gen, qs=[], seen=new Set();
+  while(qs.length<S.count){
+    let q,tries=0; do{q=gen(S.level);tries++;}while(seen.has(q.text)&&tries<30);
+    seen.add(q.text); qs.push(q);
+  }
+  Q={qs,i:0,res:[]};
+  quiz();
+}
+
+function quiz(){
+  const q=Q.qs[Q.i];
+  Q.inp=q.type==='coord'?['','']:[q.type==='choice'?null:''];
+  Q.f=0; Q.done=false; Q.sel=[];
+  app.innerHTML=`
+  <header class="qtop">${DIRECT?'<span></span>':'<button class="link" id="quit">← やめる</button>'}<span>${Q.rev?'まちがい直し':UNITS[S.unit].name+'・'+LEVELS[S.level]}</span><span class="cnt">${Q.i+1} / ${Q.qs.length}</span></header>
+  <div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <section class="card"><div class="qno">第${Q.i+1}問${Q.rev&&UNITS[Q.us[Q.i]]?`<span class="qu">${UNITS[Q.us[Q.i]].name}</span>`:''}</div><div class="qtext">${q.text}</div>${q.svg?`<div class="fig">${q.svg}</div>`:''}</section>
+  <section class="card" id="ans"></section>`;
+  if($('quit')) $('quit').onclick=()=>{if(confirm('とちゅうでやめてホームにもどりますか？'))home();};
+  $('ans').onclick=onAns;
+  renderAns();
+  window.scrollTo(0,0);
+}
+
+function filled(){const q=Q.qs[Q.i]; if(q.type==='order') return Q.sel.length===q.tiles.length; if(q.type==='text') return norm(Q.inp[0])!==''; return Q.inp.every(v=>v!==null&&v!==''&&v!=='−');}
+const norm=t=>String(t||'').trim().toLowerCase().replace(/\s+/g,' ');
+const ordStr=q=>q.answer.join(' ')+q.end;
+function renderAns(){
+  const q=Q.qs[Q.i], el=$('ans');
+  if(Q.done) return;
+  const box=i=>`<button class="box ${Q.f===i?'f':''}" data-f="${i}" aria-label="答えの入力らん">${Q.inp[i]||'&nbsp;'}</button>`;
+  let h='';
+  if(q.type==='order'){
+    h=`<div class="slot">${Q.sel.length?Q.sel.map((ti,k)=>`<button class="tile on" data-r="${k}">${esc(q.tiles[ti])}</button>`).join(''):'<span class="ph">下の単語を順にタップ</span>'}<span class="endp">${q.end}</span></div>
+    <div class="pool">${q.tiles.map((w,ti)=>Q.sel.includes(ti)?`<span class="tile gone">${esc(w)}</span>`:`<button class="tile" data-t="${ti}">${esc(w)}</button>`).join('')}</div>
+    <p class="hint">まちがえたら、上の単語をタップするともどせます</p>`;
+  }else if(q.type==='text'){
+    h=`<div class="arow"><span>${q.label}</span><input class="tin" id="tin" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(Q.inp[0]||'')}" aria-label="答えを英語で入力"></div>`;
+  }else if(q.type==='choice'){
+    h=`<div class="choices">${q.choices.map((c,i)=>`<button class="opt ${Q.inp[0]===i?'on':''}" data-c="${i}">${c}</button>`).join('')}</div>`;
+  }else{
+    h=q.type==='coord'
+      ?`<div class="arow coord"><span>${q.label}(</span>${box(0)}<span>,</span>${box(1)}<span>)</span></div>`
+      :`<div class="arow"><span>${q.label}</span>${box(0)}${q.unit?`<span>${q.unit}</span>`:''}</div>`;
+    h+=`<div class="keys">${['7','8','9','4','5','6','1','2','3','±','0','⌫'].map(k=>`<button data-k="${k}" aria-label="${k==='±'?'マイナスをつける・はずす':k==='⌫'?'1文字けす':k}">${k==='±'?'＋/−':k}</button>`).join('')}</div>`;
+  }
+  h+=`<button class="btn pri big" id="chk" ${filled()?'':'disabled'}>答え合わせ</button>`;
+  el.innerHTML=h;
+  if(q.type==='text'){ const t=$('tin'); t.oninput=()=>{Q.inp[0]=t.value; $('chk').disabled=!filled();}; t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); if(filled()){t.blur(); check();}}}; }
+}
+function onAns(e){
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='chk') return check();
+  if(b.id==='next') return next();
+  if(Q.done) return;
+  if(b.dataset.c!==undefined){Q.inp[0]=+b.dataset.c;return renderAns();}
+  if(b.dataset.t!==undefined){Q.sel.push(+b.dataset.t);return renderAns();}
+  if(b.dataset.r!==undefined){Q.sel.splice(+b.dataset.r,1);return renderAns();}
+  if(b.dataset.f!==undefined){Q.f=+b.dataset.f;return renderAns();}
+  const k=b.dataset.k; if(!k) return;
+  let v=Q.inp[Q.f];
+  if(k==='⌫') v=v.slice(0,-1);
+  else if(k==='±') v=v.startsWith('−')?v.slice(1):'−'+v;
+  else { const d=v.replace('−',''); if(d.length>=5) return; v=(d==='0'?v.replace(/0$/,''):v)+k; }
+  Q.inp[Q.f]=v;
+  renderAns();
+}
+const num=s=>{const t=s.replace('−','-');return /^-?\d+$/.test(t)?parseInt(t,10):null;};
+function fmtAns(q){if(q.type==='order')return ordStr(q); if(q.type==='text')return q.answer; return q.type==='coord'?`(${M(q.answer[0])}, ${M(q.answer[1])})`:q.type==='choice'?q.choices[q.answer]:M(q.answer)+(q.unit||'');}
+function fmtInp(q,inp){if(q.type==='order')return Q.sel.map(i=>q.tiles[i]).join(' ')+q.end; if(q.type==='text')return norm(inp[0]); return q.type==='coord'?`(${inp[0]}, ${inp[1]})`:q.type==='choice'?q.choices[inp[0]]:inp[0]+(q.unit||'');}
+function check(){
+  if(!filled()) return;
+  const q=Q.qs[Q.i];
+  let ok;
+  if(q.type==='order') ok=Q.sel.map(i=>q.tiles[i]).join(' ')===q.answer.join(' ');
+  else if(q.type==='text') ok=norm(Q.inp[0])===q.answer;
+  else if(q.type==='choice') ok=Q.inp[0]===q.answer;
+  else if(q.type==='coord') ok=num(Q.inp[0])===q.answer[0]&&num(Q.inp[1])===q.answer[1];
+  else ok=num(Q.inp[0])===q.answer;
+  Q.res.push({q,inp:fmtInp(q,Q.inp),ok});
+  if(Q.rev){ if(ok) missDel(q); } else if(!ok) missAdd(q);
+  Q.done=true;
+  const last=Q.i===Q.qs.length-1;
+  $('ans').innerHTML=`
+    <div class="fb ${ok?'ok':'ng'}"><div class="mark">${ok?'◯ 正解！':'✕ おしい！'}</div>${Q.rev&&ok?'<div class="you">リストから消えたよ！</div>':!Q.rev&&!ok?'<div class="you">まちがえた問題リストに入れたよ</div>':''}
+      ${ok?'':`<div class="you">あなたの答え：${esc(fmtInp(q,Q.inp))}</div><div class="you">正しい答え：<b>${fmtAns(q)}</b></div>`}</div>
+    <div class="exp"><div class="exph">解き方</div>${q.explain}</div>
+    <button class="btn pri big" id="next">${last?'結果を見る':'次の問題へ'}</button>`;
+  document.querySelector('.bar i').style.width=((Q.i+1)/Q.qs.length*100)+'%';
+  $('ans').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function next(){ if(Q.i<Q.qs.length-1){Q.i++;quiz();} else result(); }
+
+function result(){
+  const sc=Q.res.filter(r=>r.ok).length, tot=Q.res.length, pct=sc/tot;
+  const d=new Date(), ds=`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const uname=Q.rev?'まちがい直し':UNITS[S.unit].name, lname=Q.rev?'リスト':LEVELS[S.level];
+  const hist=store.get('ep_hist',[]); hist.unshift({date:ds,unit:uname,level:lname,score:sc,total:tot}); store.set('ep_hist',hist.slice(0,30));
+  const days=store.get('ep_days',{}), k=dk(d), firstToday=!days[k];
+  const miss=tot-sc, rank=miss<=2?miss:3, prev=days[k]?rankOf(days[k]):3;
+  days[k]={n:((days[k]&&days[k].n)||0)+1,r:Math.min(prev,rank)}; store.set('ep_days',days);
+  const best=days[k].r;
+  const st=streak(days);
+  const msg=pct===1?'全問正解！すばらしい！':pct>=.8?'よくできました！':pct>=.5?'あと少し！まちがえた問題を見直そう':'解き方を読んで、もう一度チャレンジしよう';
+  const now=new Date(); S.cy=now.getFullYear(); S.cm=now.getMonth();
+  const text=()=>[`【英検準2級 結果】`,(Q.rev?`単元：まちがい直し（のこり ${missOf(S.rf).length}問）`:`単元：${UNITS[S.unit].g} ${UNITS[S.unit].name}（${LEVELS[S.level]}）`),`日時：${d.getFullYear()}/${ds}`,`得点：${sc} / ${tot}`,`れんぞく：${st}日`,'',
+    ...Q.res.map((r,i)=>`${i+1}. ${r.ok?'◯':'✕'} ${plain(r.q.text)}\n   答え：${r.inp}${r.ok?'':`（正：${fmtAns(r.q)}）`}`)].join('\n');
+  app.innerHTML=`
+  <header class="top"><h1>結果</h1><p class="sub">${uname}・${lname}</p></header>
+  <section class="card">
+    <div class="stamp ${RK[rank]}">${rank<3?ICON[RK[rank]]:''}<span>${d.getMonth()+1}/${d.getDate()}</span>${rank<3?RKL[rank]:firstToday?'マークGET！':'今日もできた！'}</div>
+    <div class="stk">${['全問正解で<b>金の王冠</b>！','1問ミスで<b>銀のトロフィー</b>！あと1問で王冠！','2問ミスで<b>銅メダル</b>！','カレンダーにマークがついたよ'][rank]}${best<rank?`<br>今日のカレンダーは<b>${RKN[best]}のマーク</b>のまま`:''}<br>れんぞく <b>${st}</b> 日</div>
+    <div class="score"><b>${sc}</b><small> / ${tot}</small><p>${msg}</p></div>
+    <a class="btn big line" id="line" href="https://line.me/R/share?text=${encodeURIComponent(text())}">LINEで先生に送る</a>
+    <button class="link small" id="copy">LINEがうまく開かないときは、結果をコピー</button></section>
+  ${Q.rev?(missOf(S.rf).length?`<section class="card miss"><div class="mh"><b>まちがえた問題リスト</b><span>のこり <b>${missOf(S.rf).length}</b> 問</span></div><button class="btn pri" id="rev">つづけてやり直す</button></section>`:'<section class="card miss"><p class="ms" style="text-align:center;font-size:16px"><b>リストの問題をぜんぶクリア！</b></p></section>'):`
+  <section class="card"><h2>つぎのレベルをえらぶ</h2>
+    <div class="row2">${Object.entries(LEVELS).map(([lk,lv])=>`<button class="btn ${lk===S.level?'':'pri'}" data-lv="${lk}">${lv}で${S.count}問${lk===S.level?'<br><small>もう一度</small>':''}</button>`).join('')}</div>
+    ${DIRECT?'':'<button class="link" id="home" style="margin-top:10px">ほかの単元をえらぶ</button>'}</section>
+  ${missCard(S.unit).replace('まちがえた問題リスト','まちがえた問題リスト（この単元）')}`}
+  <section class="card"><div class="streak"><div><b>あなたのカレンダー</b><br>毎日マークをふやそう</div><div class="sn">れんぞく<b>${st}</b>日</div></div><div id="calbox">${calHTML(days)}</div></section>
+  <section class="card"><h2>ふりかえり</h2><ul class="rlist">${Q.res.map((r,i)=>`<li><span class="m ${r.ok?'ok':'ng'}">${r.ok?'◯':'✕'}</span><div><div>${i+1}. ${esc(plain(r.q.text))}</div><div class="rd">あなた：${esc(r.inp)}${r.ok?'':`　正解：${fmtAns(r.q)}`}</div></div></li>`).join('')}</ul></section>`;
+  $('copy').onclick=()=>copy(text());
+  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.level=b.dataset.lv;start();});
+  if($('home')) $('home').onclick=home;
+  if($('rev')) $('rev').onclick=()=>review(Q.rev?S.rf:S.unit);
+  bindCal(days);
+  window.scrollTo(0,0);
+}
+function copy(t){
+  const done=()=>toast('コピーしました。LINEに貼りつけて送ってね');
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){toast('コピーできませんでした');}a.remove();};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,fb); else fb();
+}
+if(REVU!==null) review(REVU); else if(DIRECT) start(); else home();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
